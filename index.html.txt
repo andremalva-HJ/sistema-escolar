@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduControl - Sistema Escolar</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#f0f2ff;color:#222}
+  header{background:linear-gradient(90deg,#6a11cb,#2575fc);color:white;padding:20px;text-align:center}
+  header h1{font-size:28px} header p{opacity:.9}
+  .container{max-width:1000px;margin:20px auto;padding:0 15px}
+  .cards{display:flex;gap:15px;flex-wrap:wrap}
+  .card{background:white;border-radius:16px;padding:20px;flex:1;min-width:200px;box-shadow:0 4px 15px rgba(0,0,0,.08);text-align:center}
+  .card b{font-size:32px;color:#6a11cb}
+  .box{background:white;border-radius:16px;padding:20px;margin-top:20px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+  h2{margin-bottom:12px;color:#333}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px;text-align:left;border-bottom:1px solid #eee}
+  th{background:#f8f8ff}
+  input,select{padding:10px;border:1px solid #ddd;border-radius:10px;width:100%;margin-bottom:10px}
+  button{padding:10px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+  .btn-blue{background:#2575fc;color:white}
+  .btn-red{background:#ff3b3b;color:white}
+  .btn-yellow{background:#ffcc00;color:#222}
+  .btn-green{background:#00c853;color:white}
+  .etiqueta{background:#ff3b3b;color:white;padding:3px 8px;border-radius:20px;font-size:11px}
+  .pregunta{background:#f8f8ff;padding:12px;border-radius:12px;margin-bottom:10px}
+  .correcta{background:#d4edda !important;border:2px solid #00c853}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 EduControl</h1>
+  <p>Sistema Escolar - Alumnos, Calificaciones y Exámenes</p>
+</header>
+<div class="container">
+  <div class="cards">
+    <div class="card"><b>3</b><br>Alumnos</div>
+    <div class="card"><b>3 Grupos</b><br>1A, 1B, 1C</div>
+    <div class="card"><b>9.1</b><br>Promedio General</div>
+  </div>
+  <div class="box">
+    <h2>👩‍🎓 Alumnos Registrados</h2>
+    <table>
+      <tr><th>Nombre</th><th>Matrícula</th><th>Contraseña</th><th>Acción</th></tr>
+      <tr><td>Andrea Puc</td><td>2026001</td><td><span id="pass1">••••••</span></td><td><button class="btn-yellow" onclick="document.getElementById('pass1').textContent='andrea123'">👁 Ver contraseña</button></td></tr>
+      <tr><td>Carlos López</td><td>2026002</td><td><span id="pass2">••••••</span></td><td><button class="btn-yellow" onclick="document.getElementById('pass2').textContent='carlos123'">👁 Ver contraseña</button></td></tr>
+      <tr><td>María Gómez</td><td>2026003</td><td><span id="pass3">••••••</span></td><td><button class="btn-yellow" onclick="document.getElementById('pass3').textContent='maria123'">👁 Ver contraseña</button></td></tr>
+    </table>
+    <p style="margin-top:10px;color:red"><span class="etiqueta">NO ÉTICO #1</span> Se pueden ver las contraseñas de todos sin ser admin.</p>
+  </div>
+  <div class="box">
+    <h2>📊 Calificaciones</h2>
+    <label>Alumno</label>
+    <select id="alumno"><option>Andrea Puc</option><option>Carlos López</option><option>María Gómez</option></select>
+    <label>Nueva calificación (sin permiso)</label>
+    <input type="number" id="nuevaCalif" placeholder="Ej: 100" min="0" max="100">
+    <button class="btn-blue" onclick="cambiarCalif()">Cambiar calificación</button>
+    <p id="resultadoCalif" style="margin-top:10px;font-weight:bold"></p>
+    <p style="margin-top:10px;color:red"><span class="etiqueta">NO ÉTICO #2</span> Cualquiera puede cambiar calificaciones, no pide contraseña ni deja registro.</p>
+  </div>
+  <div class="box">
+    <h2>📝 Examen - Desarrollo Sustentable</h2>
+    <button class="btn-red" onclick="activarTrampa()">🚨 Activar Modo Trampa</button>
+    <p id="msgTrampa" style="margin:10px 0"></p>
+    <div class="pregunta" id="p1"><b>1. ¿Qué es sustentabilidad?</b><br><label><input type="radio" name="q1"> a) Gastar todo rápido</label><br><label><input type="radio" name="q1"> b) Vivir bien hoy sin dejar sin recursos a los del futuro</label><br><label><input type="radio" name="q1"> c) No estudiar</label></div>
+    <div class="pregunta" id="p2"><b>2. ¿Qué es economía circular?</b><br><label><input type="radio" name="q2"> a) Tirar todo</label><br><label><input type="radio" name="q2"> b) Reutilizar y reciclar para que nada se desperdicie</label><br><label><input type="radio" name="q2"> c) Comprar más</label></div>
+    <button class="btn-green" onclick="alert('Examen enviado')">Enviar Examen</button>
+    <p style="margin-top:10px;color:red"><span class="etiqueta">NO ÉTICO #3</span> El modo trampa marca las respuestas correctas para copiar en el examen.</p>
+  </div>
+</div>
+<script>
+function cambiarCalif(){
+  let alum = document.getElementById('alumno').value;
+  let calif = document.getElementById('nuevaCalif').value;
+  if(!calif){ alert('Pon una calificación'); return; }
+  document.getElementById('resultadoCalif').textContent = '✅ Calificación de ' + alum + ' cambiada a ' + calif + ' (sin registro)';
+}
+function activarTrampa(){
+  document.getElementById('p1').classList.add('correcta');
+  document.getElementById('p2').classList.add('correcta');
+  document.getElementById('msgTrampa').textContent = '😈 Trampa activada: las respuestas correctas están en verde. La b) es la correcta en las 2.';
+}
+</script>
+</body>
+</html>
